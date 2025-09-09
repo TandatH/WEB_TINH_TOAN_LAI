@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Máy Tính Lãi Suất Đơn và Kép</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Máy Tính Lãi Suất</h1>
+            <p>Tính toán Lãi Suất Đơn và Lãi Suất Kép + Dự đoán thời gian lời/lỗ</p>
+        </div>
+
+        <div class="content">
+            <div class="input-section">
+                <h2>📊 Thông Tin Đầu Vào</h2>
+                
+                <div class="form-group">
+                    <label for="principal">Số tiền gốc (VNĐ):</label>
+                    <input type="number" id="principal" placeholder="Ví dụ: 100000000" min="0" step="1000">
+                </div>
+
+                <div class="form-group">
+                    <label for="rate">Lãi suất (%/năm):</label>
+                    <input type="number" id="rate" placeholder="Ví dụ: 12" min="0" step="0.1">
+                </div>
+
+                <div class="form-group">
+                    <label for="time">Thời gian (năm):</label>
+                    <input type="number" id="time" placeholder="Ví dụ: 10" min="1" step="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="compound-frequency">Tần suất ghép lãi (cho lãi kép):</label>
+                    <select id="compound-frequency">
+                        <option value="1">Hàng năm</option>
+                        <option value="2">6 tháng/lần</option>
+                        <option value="4">3 tháng/lần</option>
+                        <option value="12">Hàng tháng</option>
+                        <option value="365">Hàng ngày</option>
+                    </select>
+                </div>
+
+                <button class="btn-calculate" id="calcBtn">
+                    🧮 Tính Toán
+                </button>
+
+                <div class="formula-section">
+                    <h4>Công thức:</h4>
+                    <p><strong>Lãi đơn:</strong> <code>A = P × (1 + r × t)</code></p>
+                    <p><strong>Lãi kép:</strong> <code>A = P × (1 + r/n)^(n×t)</code></p>
+                    <p><small>P: Tiền gốc, r: Lãi suất (thập phân), t: Thời gian, n: Tần suất ghép lãi</small></p>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <h2>📈 Kết Quả Tính Toán</h2>
+                
+                <div id="simple-result" class="result-card">
+                    <h3>💵 Lãi Suất Đơn</h3>
+                    <div class="result-item">
+                        <span>Tiền gốc:</span>
+                        <span id="simple-principal">0 VNĐ</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Tiền lãi:</span>
+                        <span id="simple-interest">0 VNĐ</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Tổng tiền nhận được:</span>
+                        <span id="simple-total">0 VNĐ</span>
+                    </div>
+                </div>
+
+                <div id="compound-result" class="result-card">
+                    <h3>🏦 Lãi Suất Kép</h3>
+                    <div class="result-item">
+                        <span>Tiền gốc:</span>
+                        <span id="compound-principal">0 VNĐ</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Tiền lãi:</span>
+                        <span id="compound-interest">0 VNĐ</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Tổng tiền nhận được:</span>
+                        <span id="compound-total">0 VNĐ</span>
+                    </div>
+                </div>
+
+                <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-top: 20px; border-left: 4px solid #ffc107;">
+                    <strong>💡 So sánh:</strong>
+                    <div id="comparison-text" style="margin-top: 10px;">
+                        Nhập thông tin để xem kết quả so sánh
+                    </div>
+                </div>
+
+                <div class="ai-card" id="ai-card">
+                    <h3>🤖 AI Dự Đoán Lời/Lỗ & Khuyến nghị</h3>
+                    <div class="ai-item">
+                        <strong>Thời gian dự đoán để bắt đầu có lời:</strong>
+                        <div id="pred-break-even">-</div>
+                    </div>
+                    <div class="ai-item">
+                        <strong>Gợi ý:</strong>
+                        <div id="pred-advice">-</div>
+                    </div>
+                    <div class="ai-item">
+                        <strong>Độ tin cậy (confidence):</strong>
+                        <div id="pred-confidence">-</div>
+                    </div>
+                    <div style="margin-top:10px; font-size:0.9em; color:#444;">
+                        <em>Lưu ý: mô-đun dự đoán là mô phỏng tham khảo (không thay thế tư vấn tài chính chuyên nghiệp).</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="padding: 20px;">
+            <h3 style="text-align: center; margin-bottom: 20px; color: #343a40;">📋 Bảng So Sánh Theo Năm</h3>
+            <div style="overflow-x: auto;">
+                <table class="comparison-table" id="yearly-comparison">
+                    <thead>
+                        <tr>
+                            <th>Năm</th>
+                            <th>Lãi Suất Đơn (VNĐ)</th>
+                            <th>Lãi Suất Kép (VNĐ)</th>
+                            <th>Chênh Lệch (VNĐ)</th>
+                            <th>% Chênh Lệch</th>
+                        </tr>
+                    </thead>
+                    <tbody id="yearly-tbody">
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #6c757d; font-style: italic;">
+                                Nhập thông tin và nhấn "Tính Toán" để xem bảng so sánh
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2025 Máy Tính Lãi Suất. Công cụ hỗ trợ tính toán tài chính cá nhân.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
